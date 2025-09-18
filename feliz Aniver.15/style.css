@@ -1,0 +1,131 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #000;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+}
+
+/* Estilos de la ventana de inicio de sesión */
+.login-container {
+    z-index: 2;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 1s ease-in-out;
+}
+
+.login-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.anniversary-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5em;
+    color: #ff69b4;
+    text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+    margin-bottom: 20px;
+}
+
+.login-container input {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    width: 250px;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.login-container button {
+    padding: 12px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #fff;
+    background-color: #e91e63;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.login-container button:hover {
+    background-color: #ad1457;
+    transform: translateY(-3px);
+}
+
+.error-message {
+    color: #ff4d4d;
+    margin-top: 10px;
+}
+
+.hint-text {
+    font-size: 0.9em;
+    color: #b0b0b0;
+    margin-top: 20px;
+}
+
+/* Estilos para la lluvia de imágenes */
+.falling-image {
+    position: absolute;
+    top: -50px;
+    width: 150px;  /* Tamaño ajustado para imágenes más grandes */
+    height: 150px; /* Tamaño ajustado para imágenes más grandes */
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from { transform: translateY(0) rotate(0deg); opacity: 1; }
+    to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Estilos de la carta final */
+.final-letter-container {
+    display: none;
+    z-index: 2;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    max-width: 600px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.final-title {
+    font-size: 2.5em;
+    color: #ff69b4;
+    text-shadow: 2px 2px 5px #000;
+}
+
+.final-text {
+    font-size: 1.2em;
+    line-height: 1.7;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
